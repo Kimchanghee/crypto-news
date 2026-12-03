@@ -3,6 +3,9 @@ import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
+import { fontOptions, hasFonts } from './og-fonts.mjs';
+
+const font = fontOptions();
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'public', 'og');
@@ -46,8 +49,12 @@ for (const f of await readdir(gdir)) {
   const kicker = /\nkicker:\s*"([^"]+)"/.exec(src)?.[1] ?? 'Guide';
   if (h1) pages.push([`guide-${f.replace(/\.md$/, '')}`, kicker, h1]);
 }
+if (!hasFonts(font)) {
+  console.warn('og: no font files found; keeping the existing images');
+  process.exit(0);
+}
 for (const [slug, kicker, title] of pages) {
-  const png = new Resvg(svg(kicker, title), { fitTo: { mode: 'width', value: 1200 }, font: { loadSystemFonts: true } }).render().asPng();
+  const png = new Resvg(svg(kicker, title), { fitTo: { mode: 'width', value: 1200 }, font }).render().asPng();
   await writeFile(path.join(outDir, `${slug}.png`), png);
 }
 console.log(`og: wrote ${pages.length} images`);
