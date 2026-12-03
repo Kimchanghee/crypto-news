@@ -51,17 +51,67 @@ async function fetchBtc() {
   };
 }
 
+// Spot prices with ordered fallbacks: Binance blocks some regions (HTTP 451), so Kraken, Coinbase and
+// CoinGecko are tried in turn. Whichever answers is recorded as the source, so the value is never invented.
 async function fetchPrices() {
-  const tick = await getJson('https://api.binance.com/api/v3/ticker/price?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22%5D');
-  const m = Object.fromEntries(tick.map((t) => [t.symbol, num(t.price)]));
-  if (!m.BTCUSDT || !m.ETHUSDT) throw new Error('missing symbols');
-  return {
-    asOf: new Date().toISOString(),
-    source: 'Binance spot public market data (USDT pairs, used as a USD proxy)',
-    sourceUrl: 'https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints',
-    BTCUSDT: m.BTCUSDT,
-    ETHUSDT: m.ETHUSDT,
-  };
+  const attempts = [
+    {
+      name: 'Binance spot public market data (USDT pairs, used as a USD proxy)',
+      url: 'https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints',
+      run: async () => {
+        const tick = await getJson('https://api.binance.com/api/v3/ticker/price?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22%5D');
+        const m = Object.fromEntries(tick.map((t) => [t.symbol, num(t.price)]));
+        return { btc: m.BTCUSDT, eth: m.ETHUSDT };
+      },
+    },
+    {
+      name: 'Kraken public ticker (XBTUSD/ETHUSD, USD pairs)',
+      url: 'https://docs.kraken.com/api/docs/rest-api/get-ticker-information',
+      run: async () => {
+        const k = await getJson('https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD');
+        if (k.error?.length) throw new Error(k.error.join('; '));
+        const btc = k.result?.XXBTZUSD?.c?.[0];
+        const eth = k.result?.XETHZUSD?.c?.[0];
+        return { btc: num(btc), eth: num(eth) };
+      },
+    },
+    {
+      name: 'Coinbase spot price (BTC-USD/ETH-USD)',
+      url: 'https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductticker',
+      run: async () => {
+        const [b, e] = await Promise.all([
+          getJson('https://api.coinbase.com/v2/prices/BTC-USD/spot'),
+          getJson('https://api.coinbase.com/v2/prices/ETH-USD/spot'),
+        ]);
+        return { btc: num(b.data?.amount), eth: num(e.data?.amount) };
+      },
+    },
+    {
+      name: 'CoinGecko simple price (bitcoin/ethereum in USD)',
+      url: 'https://docs.coingecko.com/reference/simple-price',
+      run: async () => {
+        const c = await getJson('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd');
+        return { btc: num(c.bitcoin?.usd), eth: num(c.ethereum?.usd) };
+      },
+    },
+  ];
+  const errors = [];
+  for (const attempt of attempts) {
+    try {
+      const { btc, eth } = await attempt.run();
+      if (!btc || !eth) throw new Error('missing symbol');
+      return {
+        asOf: new Date().toISOString(),
+        source: attempt.name,
+        sourceUrl: attempt.url,
+        BTCUSDT: btc,
+        ETHUSDT: eth,
+      };
+    } catch (e) {
+      errors.push(`${attempt.name}: ${e.message}`);
+    }
+  }
+  throw new Error(errors.join(' | '));
 }
 
 async function fetchEth() {
