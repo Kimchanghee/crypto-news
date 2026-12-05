@@ -188,7 +188,7 @@ figure.article-figure figcaption { margin-top: .45rem; font: 500 .8rem/1.5 var(-
 .guide-table table th, .guide-table table td,
 table.ledger th, table.ledger td,
 table.ledger td.num, table.ledger th.num {
-  overflow-wrap: anywhere; word-break: normal; hyphens: auto; white-space: normal;
+  overflow-wrap: anywhere; word-break: keep-all; hyphens: auto; white-space: normal;
 }
 
 /* menu never hides items past the right edge (tablet included) */
@@ -204,6 +204,13 @@ table.ledger td.num, table.ledger th.num {
   .article table th, .article table td,
   .guide-table table th, .guide-table table td,
   table.ledger th, table.ledger td, table.ledger td.num, table.ledger th.num { padding: .42rem .38rem; white-space: normal; }
+  /* 3-column tables: give the label column room so values do not wrap mid-word */
+  .prose table:not(.stack) th:first-child, .prose table:not(.stack) td:first-child,
+  .article table:not(.stack) th:first-child, .article table:not(.stack) td:first-child,
+  .guide-table table:not(.stack) th:first-child, .guide-table table:not(.stack) td:first-child,
+  table.ledger:not(.stack) th:first-child, table.ledger:not(.stack) td:first-child { width: 34%; }
+  .prose table, .article table, .guide-table table, table.ledger { font-size: .8rem; }
+
   .prose table a, .article table a, table.ledger a, table.ledger code,
   .prose table code, .article table code { white-space: normal; overflow-wrap: anywhere; }
   figure.article-figure { margin: 1.1rem 0; }
