@@ -223,3 +223,9 @@ table.ledger th, table.ledger td {
   table.stack td:first-child, table.stack td:not([data-label]) { font-weight: 600; text-align: left; }
   table.stack td:not([data-label])::before { content: none; }
 }
+
+/* in-article chart/photo figures written by the news-writer pipeline (2-3 images per page) */
+figure.nw-chart { margin: 1.6rem 0; }
+figure.nw-chart img { display: block; width: 100%; height: auto; border-radius: 2px; }
+figure.nw-chart figcaption { margin-top: .45rem; font: 500 .8rem/1.5 var(--sans, system-ui, sans-serif); color: var(--ink-3, #5d6069); }
+@media (max-width: 640px) { figure.nw-chart { margin: 1.1rem 0; } }
