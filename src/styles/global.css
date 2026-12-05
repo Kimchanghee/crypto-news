@@ -155,3 +155,16 @@ output { font-family: var(--mono); }
 
 @media (max-width: 40rem) { .tier-note { display: none; } .readings th, .readings td { padding-right: .4rem; } .readings td { font-size: .9rem; } }
 
+
+/* theme-20261205 — "blueprint ledger": cool drafting paper, navy ink, amber margin rule.
+   The logbook structure stays; the warm beige paper now belongs to the docket site only. */
+:root {
+  --paper: #eaf1f6; --paper-deep: #dde8f0;
+  --ink: #0f2433; --ink-soft: #3c5566;
+  --rule: #b5c7d5; --rule-strong: #7d97aa;
+  --margin: #b36b00; --sea: #0a5f86;
+  --warn-bg: #f7ead2; --focus: #0b5cad;
+}
+.masthead { border-bottom-color: var(--ink); }
+.entry__mark span:first-child { color: var(--margin); }
+.nav a[aria-current="page"] { border-bottom-color: var(--margin); }

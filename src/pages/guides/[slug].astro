@@ -1,4 +1,5 @@
 ---
+import AdSlot from '../../components/AdSlot.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { site } from '../../site.config';
@@ -45,7 +46,9 @@ if (d.faq.length) {
     <div class="entry__body prose">
       <h1>{d.h1}</h1>
       <p class="answer" id="answer">{d.answer}</p>
+      <AdSlot pos="top" />
       <Content />
+      <AdSlot pos="mid" />
       {d.faq.length > 0 && (
         <section aria-labelledby="faq-h">
           <h2 id="faq-h">Questions people also ask</h2>
@@ -59,6 +62,7 @@ if (d.faq.length) {
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
         <p>Prepared by Daily Crypto News from the sources above. Published {d.published}; last reviewed {d.updated}. See our <a href="/about/#standards">editorial standards</a>. Not financial, tax or legal advice.</p>
       </section>
+      <AdSlot pos="end" />
       <section aria-labelledby="rel-h">
         <h2 id="rel-h">Related in the log</h2>
         <ul>
