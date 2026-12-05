@@ -168,3 +168,55 @@ output { font-family: var(--mono); }
 .masthead { border-bottom-color: var(--ink); }
 .entry__mark span:first-child { color: var(--margin); }
 .nav a[aria-current="page"] { border-bottom-color: var(--margin); }
+
+/* ===== Responsive tables, figures and narrow-screen nav (2026-12-05) =====
+   Goal: no table or image ever needs sideways scrolling, on 320/375/768/1280.
+   Markdown tables get data-label + class "stack" (4+ columns) at build time. */
+img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
+figure.article-figure { margin: 1.4rem 0; }
+figure.article-figure img { display: block; width: 100%; height: auto; border-radius: 2px; }
+figure.article-figure figcaption { margin-top: .45rem; font: 500 .8rem/1.5 var(--sans, system-ui, sans-serif); color: var(--ink-3, #5d6069); }
+
+.table-scroll, .table-wrap, .scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.prose table, .article table, .guide-table table, table.ledger {
+  width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse;
+}
+.table-scroll table, .table-wrap table, .scroll table { min-width: 0; }
+.prose table th, .prose table td,
+.article table th, .article table td,
+.guide-table table th, .guide-table table td,
+table.ledger th, table.ledger td {
+  overflow-wrap: anywhere; word-break: normal; hyphens: auto; white-space: normal;
+}
+
+@media (max-width: 760px) {
+  /* narrow screens never hide a menu item off the right edge */
+  header nav ul, header nav ol, .tabs ul, .toc ol, .nav ul, nav.primary ul { flex-wrap: wrap !important; overflow-x: visible !important; }
+  header nav li, .tabs li, .toc li, .nav li { flex: 0 0 auto; }
+  header nav a, .tabs a, .toc a, .nav a { padding: 0 .55rem; font-size: .82rem; white-space: normal !important; }
+  .prose table, .article table, .guide-table table, table.ledger { font-size: .82rem; }
+  .prose table th, .prose table td,
+  .article table th, .article table td,
+  .guide-table table th, .guide-table table td,
+  table.ledger th, table.ledger td, table.ledger td.num, table.ledger th.num { padding: .42rem .38rem; white-space: normal; }
+  .prose table a, .article table a, table.ledger a, table.ledger code,
+  .prose table code, .article table code { white-space: normal; overflow-wrap: anywhere; }
+  figure.article-figure { margin: 1.1rem 0; }
+}
+
+/* 4+ column tables become labelled cards on phones: never a sideways scroll. */
+@media (max-width: 640px) {
+  table.stack { display: block; table-layout: auto; border-top: 2px solid var(--rule, #b9b09a); border-bottom: 0; }
+  table.stack thead, table.stack caption { display: block; }
+  table.stack caption { padding: .35rem 0; }
+  table.stack thead { display: none; }
+  table.stack tbody, table.stack tr, table.stack td { display: block; width: auto; }
+  table.stack tr { padding: .55rem 0; border-bottom: 1px solid var(--rule-soft, #d8d0bd); }
+  table.stack td { display: flex; gap: .7rem; justify-content: space-between; align-items: baseline;
+    padding: .18rem 0; border: 0; text-align: right; }
+  table.stack td::before { content: attr(data-label); flex: 0 0 44%; text-align: left; font-weight: 600;
+    color: var(--ink-2, #44474f); overflow-wrap: anywhere; }
+  table.stack td:first-child, table.stack td:not([data-label]) { font-weight: 600; text-align: left; }
+  table.stack td:not([data-label])::before { content: none; }
+}

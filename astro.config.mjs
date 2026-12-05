@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import rehypeResponsiveContent from './src/lib/rehype-responsive-content.mjs';
 
 export default defineConfig({
   site: 'https://dailycryptonews.online',
@@ -7,4 +8,5 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'auto' },
   compressHTML: true,
   devToolbar: { enabled: false },
+  markdown: { rehypePlugins: [rehypeResponsiveContent] },
 });
