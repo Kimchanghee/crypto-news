@@ -190,11 +190,14 @@ table.ledger th, table.ledger td {
   overflow-wrap: anywhere; word-break: normal; hyphens: auto; white-space: normal;
 }
 
-@media (max-width: 760px) {
-  /* narrow screens never hide a menu item off the right edge */
+/* menu never hides items past the right edge (tablet included) */
+@media (max-width: 960px) {
   header nav ul, header nav ol, .tabs ul, .toc ol, .nav ul, nav.primary ul { flex-wrap: wrap !important; overflow-x: visible !important; }
   header nav li, .tabs li, .toc li, .nav li { flex: 0 0 auto; }
   header nav a, .tabs a, .toc a, .nav a { padding: 0 .55rem; font-size: .82rem; white-space: normal !important; }
+}
+
+@media (max-width: 760px) {
   .prose table, .article table, .guide-table table, table.ledger { font-size: .82rem; }
   .prose table th, .prose table td,
   .article table th, .article table td,
