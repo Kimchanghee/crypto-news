@@ -186,7 +186,8 @@ figure.article-figure figcaption { margin-top: .45rem; font: 500 .8rem/1.5 var(-
 .prose table th, .prose table td,
 .article table th, .article table td,
 .guide-table table th, .guide-table table td,
-table.ledger th, table.ledger td {
+table.ledger th, table.ledger td,
+table.ledger td.num, table.ledger th.num {
   overflow-wrap: anywhere; word-break: normal; hyphens: auto; white-space: normal;
 }
 
