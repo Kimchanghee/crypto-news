@@ -67,6 +67,9 @@ if (d.faq.length) {
         <h2 id="rel-h">Related in the log</h2>
         <ul>
           <li><a href="/">Today’s network log</a> — current fee tiers in dollars</li>
+          <li><a href="/tools/send-cheaper/">Send cheaper</a> — Bitcoin vs Ethereum cost for your amount and the lowest-fee hours</li>
+          <li><a href="/tools/btc-fee-estimator/">Fee estimator</a> — price a specific Bitcoin transaction</li>
+          <li><a href="/log/">Log archive</a> — every recorded reading</li>
           {related.map((x) => <li><a href={`/guides/${x.id}/`}>{x.data.h1}</a></li>)}
         </ul>
       </section>

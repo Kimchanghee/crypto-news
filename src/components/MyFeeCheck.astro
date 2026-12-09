@@ -1,0 +1,57 @@
+---
+// "My fee check": shows the visitor's saved send (chain, transaction type, amount) priced at today's reading.
+// Preferences live only in this browser (localStorage key dcn:prefs); nothing is sent anywhere.
+import { latest } from '../lib/data';
+import { TYPICAL_TX } from '../lib/calc.mjs';
+const b = latest.btc;
+const payload = {
+  fees: b.fees, btcUsd: latest.prices?.BTCUSDT ?? null, ethUsd: latest.prices?.ETHUSDT ?? null,
+  ethGwei: latest.eth ? latest.eth.baseFeeGwei + latest.eth.priorityP50Gwei : null,
+  tx: TYPICAL_TX.map((t) => ({ id: t.id, label: t.label, vsize: t.vsize })), asOf: b.asOf,
+};
+---
+<div class="myfee" id="myfee" data-p={JSON.stringify(payload)}>
+  <p class="myfee__empty" id="myfee-empty">You have not saved a usual send yet. Set your chain, transaction type and typical amount in the <a href="/tools/send-cheaper/#compare-h">send-cost comparison</a> and this box will price it each time you visit.</p>
+  <div class="myfee__out" id="myfee-out" hidden>
+    <p class="myfee__line" id="myfee-line"></p>
+    <p class="small"><a href="/tools/send-cheaper/#compare-h">Change my saved send</a> · <button type="button" class="linkbtn" id="myfee-clear">Forget it</button></p>
+  </div>
+</div>
+<script>
+  import { feeSats, satsToUsd, ethCost, fmtUsd, fmtInt } from '../lib/calc.mjs';
+  const box = document.getElementById('myfee');
+  if (box) {
+    const p = JSON.parse(box.dataset.p || '{}');
+    const tiers: Record<string, string> = { fastest: 'next block', halfHour: 'about 30 minutes', hour: 'about 1 hour', economy: 'economy', minimum: 'minimum relay' };
+    let prefs: any = null;
+    try { prefs = JSON.parse(localStorage.getItem('dcn:prefs') || 'null'); } catch { prefs = null; }
+    const show = () => {
+      if (!prefs) return;
+      const amt = Number(prefs.amount) > 0 ? Number(prefs.amount) : null;
+      let line = '';
+      if (prefs.chain === 'eth') {
+        if (p.ethGwei == null) { line = 'Ethereum fee data is missing from the latest reading.'; }
+        else {
+          const eth = ethCost(21000, p.ethGwei);
+          const usd = p.ethUsd ? eth * p.ethUsd : null;
+          line = `Your usual send: a plain ETH transfer${amt ? ` of $${fmtInt(amt)}` : ''}. Right now the fee is about ${usd != null ? fmtUsd(usd) : eth.toFixed(7) + ' ETH'}${usd != null && amt ? ` (${(usd / amt * 100).toFixed(3)}% of the amount)` : ''}.`;
+        }
+      } else {
+        const tx = p.tx.find((t: any) => t.id === prefs.tx) || p.tx[0];
+        const tier = tiers[prefs.tier] ? prefs.tier : 'halfHour';
+        const sats = feeSats(tx.vsize, p.fees[tier]);
+        const usd = p.btcUsd ? satsToUsd(sats, p.btcUsd) : null;
+        line = `Your usual send: ${tx.label.toLowerCase()}${amt ? ` of $${fmtInt(amt)}` : ''}, aiming for ${tiers[tier]}. Right now that is ${p.fees[tier]} sat/vB, ${fmtInt(sats)} sats${usd != null ? ` (about ${fmtUsd(usd)})` : ''}${usd != null && amt ? `, ${(usd / amt * 100).toFixed(3)}% of the amount` : ''}.`;
+      }
+      document.getElementById('myfee-line')!.textContent = line;
+      document.getElementById('myfee-empty')!.hidden = true;
+      document.getElementById('myfee-out')!.hidden = false;
+    };
+    show();
+    document.getElementById('myfee-clear')?.addEventListener('click', () => {
+      try { localStorage.removeItem('dcn:prefs'); } catch { /* storage blocked */ }
+      document.getElementById('myfee-empty')!.hidden = false;
+      document.getElementById('myfee-out')!.hidden = true;
+    });
+  }
+</script>

@@ -7,7 +7,7 @@ const ld = [{
   author: { '@id': 'https://dailycryptonews.online/#org' }, publisher: { '@id': 'https://dailycryptonews.online/#org' }, mainEntityOfPage: 'https://dailycryptonews.online/methodology/',
 }];
 ---
-<Page title="Methodology: How the Bitcoin & Ethereum Network Log Works" description="Where every number in the Daily Crypto News log comes from: mempool.space, Binance spot prices and Ethereum JSON-RPC, plus our formulas and stale-data rules." path="/methodology/" h1="How the network log is recorded" mark="Methodology" updated="2026-10-15" ld={ld}
+<Page title="Methodology: How the Bitcoin & Ethereum Network Log Works" description="Where every number in the Daily Crypto News log comes from: mempool.space, Binance spot prices and Ethereum JSON-RPC, plus our formulas and stale-data rules." path="/methodology/" h1="How the network log is recorded" mark="Methodology" updated="2026-12-09" ld={ld}
   answer="Each reading pulls fee estimates, mempool size, difficulty and hashrate from mempool.space, spot prices from Binance’s public market data, and Ethereum fee history from a public JSON-RPC node. We compute dollar costs with fixed formulas, keep the last good data on failures and never backfill.">
   <h2 id="sources">Data sources</h2>
   <table>
@@ -18,7 +18,7 @@ const ld = [{
       <tr><td>Ethereum base fee, priority tips, block fullness</td><td><a href="https://ethereum.org/en/developers/docs/apis/json-rpc/">eth_feeHistory</a> via the public endpoint ethereum-rpc.publicnode.com</td><td>{latest.eth ? fmtUtc(latest.eth.asOf) : 'unavailable'}</td></tr>
     </tbody>
   </table>
-  <p>USDT is a stablecoin that usually trades close to one US dollar but is not identical to it; dollar figures are therefore approximations. We do not use exchange prices to promote any exchange, and we carry no exchange affiliate links.</p>
+  <p>USDT is a stablecoin that usually trades close to one US dollar but is not identical to it; dollar figures are therefore approximations. We do not use exchange prices to promote any exchange, and we carry no exchange affiliate links. The latest reading’s prices come from: {latest.prices?.source ?? 'unavailable'}; each archived reading keeps the price recorded at that time.</p>
 
   <h2 id="schedule">When readings are taken</h2>
   <p>A refresh script runs on a schedule on our own machine, fetches every source, and rebuilds the static site. Each reading is stored with its own timestamp in UTC. A day’s archive page is created only when at least one reading was actually recorded that day; the log began on 15 October 2026 and contains nothing before then.</p>
@@ -44,6 +44,9 @@ const ld = [{
 
   <h2 id="halving">Countdown estimates</h2>
   <p>Halving dates use the protocol target of 600 seconds per block. Difficulty projections are taken from mempool.space and assume the current epoch’s average block time continues.</p>
+
+  <h2 id="patterns">Fee patterns and “what changed today”</h2>
+  <p>The <a href="/tools/send-cheaper/">send-cheaper page</a> groups every recorded reading by weekday and 4-hour block in UTC and prints the median Bitcoin next-block fee rate and the median Ethereum base fee for each group, with the reading count. Groups with fewer than three readings are marked, and gaps in the log are stated, not filled. “What changed today” compares the latest reading with the median of readings recorded in the seven days before it; a change of more than 5% is called higher or lower. These are descriptions of past readings, not forecasts. The Ethereum transfer cost uses 21,000 gas × (base fee + median priority tip).</p>
 
   <h2 id="corrections">Corrections</h2>
   <p>If you find an error, email <a href="/contact/">contact@dailycryptonews.online</a>. Corrections to guides are dated in the guide’s “last reviewed” line. Recorded readings are not edited after the fact; if a source later revises a value, the log keeps what was observed. See also <a href="/about/">about us</a> and today’s <a href="/">network log</a>.</p>

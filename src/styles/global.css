@@ -237,3 +237,21 @@ figure.nw-chart { margin: 1.6rem 0; }
 figure.nw-chart img { display: block; width: 100%; height: auto; border-radius: 2px; }
 figure.nw-chart figcaption { margin-top: .45rem; font: 500 .8rem/1.5 var(--sans, system-ui, sans-serif); color: var(--ink-3, #5d6069); }
 @media (max-width: 640px) { figure.nw-chart { margin: 1.1rem 0; } }
+
+/* send-cheaper tools (2026-12-09): heat grid, change markers, saved-send box */
+.heat { table-layout: fixed; }
+.heat th, .heat td { text-align: center !important; padding: .45rem .2rem !important; font-size: .9rem; }
+.heat th:first-child { text-align: left !important; width: 3.2rem; }
+.heat thead th { font-size: .72rem; letter-spacing: 0; }
+.heat td.thin { font-style: italic; color: var(--ink-soft); }
+.heat .heat__all th, .heat .heat__all td { border-top: 2px solid var(--ink); font-weight: 600; }
+.chg { font: 600 var(--step--1)/1.3 var(--mono); }
+.chg--higher { color: var(--margin); }
+.chg--lower { color: var(--sea); }
+.changed__t th:first-child { width: 42%; }
+.myfee { border-left: 3px solid var(--sea); padding: .2rem 0 .2rem 1rem; }
+.myfee__line { font-size: var(--step-1); line-height: 1.45; }
+.btn { min-height: 44px; padding: .5rem 1rem; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); font: 600 var(--step--1)/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.btn:hover { background: var(--sea); border-color: var(--sea); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--sea); text-decoration: underline; cursor: pointer; font-size: inherit; min-height: 24px; }
+@media (max-width: 40rem) { .heat td { font-size: .78rem; } .heat thead th { font-size: .62rem; } .changed__t th:first-child { width: auto; } }

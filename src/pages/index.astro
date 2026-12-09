@@ -3,7 +3,9 @@ import AdSlot from '../components/AdSlot.astro';
 import Base from '../layouts/Base.astro';
 import SeaState from '../components/SeaState.astro';
 import Stamp from '../components/Stamp.astro';
-import { report, fmtUtc, fmtDay, days } from '../lib/data';
+import ChangedToday from '../components/ChangedToday.astro';
+import MyFeeCheck from '../components/MyFeeCheck.astro';
+import { report, fmtUtc, fmtDay, days, latest } from '../lib/data';
 import { fmtUsd, fmtInt } from '../lib/calc.mjs';
 import { getCollection } from 'astro:content';
 
@@ -40,7 +42,24 @@ const pctDiff = r.b.difficulty.estimatedChangePercent;
         <h1>What does it cost to send Bitcoin today?</h1>
         <p class="answer" id="answer">{answer}</p>
         <Stamp asOf={r.b.asOf} source="mempool.space" sourceUrl={r.b.sourceUrl} stale={r.b.stale} />
-        <p class="small">{fmtDay(day)}. Dollar figures use the Binance BTC/USDT spot price ({r.price ? '$' + fmtInt(r.price) : 'unavailable'}) as a USD proxy. Fees are estimates for a transaction’s size, not for the amount sent.</p>
+        <p class="small">{fmtDay(day)}. Dollar figures use the BTC price from {latest.prices?.source ?? 'a public exchange ticker'} ({r.price ? '$' + fmtInt(r.price) : 'unavailable'}). Fees are estimates for a transaction’s size, not for the amount sent.</p>
+      </div>
+    </section>
+
+    <section class="entry" aria-labelledby="my-h">
+      <div class="entry__mark"><span>Your check</span><span>Saved send</span></div>
+      <div class="entry__body">
+        <h2 id="my-h">My fee check</h2>
+        <MyFeeCheck />
+      </div>
+    </section>
+
+    <section class="entry" aria-labelledby="chg-h">
+      <div class="entry__mark"><span>Today</span><span>vs last 7 days</span></div>
+      <div class="entry__body entry__body--wide">
+        <h2 id="chg-h">What changed today?</h2>
+        <ChangedToday />
+        <p class="small">Planning a transfer? <a href="/tools/send-cheaper/">Compare Bitcoin and Ethereum costs for your amount</a> and see <a href="/tools/send-cheaper/#when-h">when fees have been lowest</a>.</p>
       </div>
     </section>
 

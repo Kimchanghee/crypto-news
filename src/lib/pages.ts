@@ -14,6 +14,7 @@ export async function allPages(): Promise<SitePage[]> {
     { path: '/log/', lastmod: days[0]?.asOf ?? dataDate, title: 'Log archive', summary: 'Daily entries since 2026-10-15.' },
     ...days.map((d) => ({ path: `/log/${d.date}/`, lastmod: d.asOf, title: `Network log ${d.date}`, summary: `${d.readings.length} recorded reading(s).` })),
     { path: '/tools/', lastmod: STATIC_DATE, title: 'Tools' },
+    { path: '/tools/send-cheaper/', lastmod: dataDate, title: 'Send cheaper: Bitcoin vs Ethereum', summary: 'Fee for your amount on each network, today vs 7-day median, lowest-fee hours.' },
     { path: '/tools/btc-fee-estimator/', lastmod: dataDate, title: 'Bitcoin fee estimator', summary: 'Estimate vsize and fee in sats and USD.' },
     { path: '/tools/halving-countdown/', lastmod: dataDate, title: 'Halving and difficulty countdowns', summary: 'Blocks to the next halving and retarget.' },
     { path: '/guides/', lastmod: guides.map((g) => g.data.updated).sort().at(-1) ?? STATIC_DATE, title: 'Guides' },

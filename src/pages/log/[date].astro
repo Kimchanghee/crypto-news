@@ -45,7 +45,7 @@ const ld = [{
       <h1>Network log for {fmtDay(d.date)}</h1>
       <p class="answer" id="answer">{lead}</p>
       <p>{comparison} {blocksMined > 0 ? `${fmtInt(blocksMined)} blocks were mined between the first and last reading.` : ''}</p>
-      <p class="small">Sea state at the last reading: <strong>{congestionLabel(backlogBlocks(last.mempoolVsize)).label}</strong>. Definitions are on the <a href="/methodology/">methodology page</a>; today’s live entry is on the <a href="/">front page</a>.</p>
+      <p class="small">Sea state at the last reading: <strong>{congestionLabel(backlogBlocks(last.mempoolVsize)).label}</strong>. Definitions are on the <a href="/methodology/">methodology page</a>; today’s live entry is on the <a href="/">front page</a>. Fee levels by hour and weekday across all days: <a href="/tools/send-cheaper/#when-h">when fees have been lowest</a>.</p>
     </div>
   </section>
   <section class="entry" aria-labelledby="t-h">
@@ -54,7 +54,7 @@ const ld = [{
       <h2 id="t-h">All readings recorded this day</h2>
       <div class="table-wrap">
         <table class="readings">
-          <caption>Fee rates in sat/vB; backlog in 1,000,000-vB blocks; prices are Binance USDT spot as a USD proxy</caption>
+          <caption>Fee rates in sat/vB; backlog in 1,000,000-vB blocks; prices are the exchange spot price recorded with each reading</caption>
           <thead><tr><th scope="col">Time</th><th scope="col">Block</th><th scope="col">Next</th><th scope="col">1 h</th><th scope="col">Econ.</th><th scope="col">Backlog</th><th scope="col">Diff. est.</th><th scope="col">BTC</th><th scope="col">ETH base</th></tr></thead>
           <tbody>
             {rs.map((r) => (
