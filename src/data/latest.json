@@ -1,57 +1,57 @@
 {
-  "asOf": "2026-12-15T22:15:07.432Z",
+  "asOf": "2026-12-16T22:15:35.616Z",
   "source": "See per-section source fields",
   "sourceUrl": "https://dailycryptonews.online/methodology/",
   "btc": {
-    "asOf": "2026-12-15T22:15:07.432Z",
+    "asOf": "2026-12-16T22:15:35.616Z",
     "source": "mempool.space public REST API",
     "sourceUrl": "https://mempool.space/docs/api/rest",
-    "tipHeight": 980331,
+    "tipHeight": 980462,
     "fees": {
-      "fastest": 1,
-      "halfHour": 1,
+      "fastest": 3,
+      "halfHour": 2,
       "hour": 1,
       "economy": 1,
       "minimum": 1
     },
     "mempool": {
-      "count": 88974,
-      "vsize": 36184626,
-      "totalFeeSat": 4590515
+      "count": 95086,
+      "vsize": 37711404,
+      "totalFeeSat": 8300011
     },
     "difficulty": {
-      "progressPercent": 27.529761904761905,
-      "estimatedChangePercent": 6.545046900899676,
-      "estimatedRetargetDate": "2026-12-25T11:12:18.916Z",
-      "remainingBlocks": 1461,
+      "progressPercent": 34.02777777777778,
+      "estimatedChangePercent": 3.170193275165567,
+      "estimatedRetargetDate": "2026-12-25T21:25:40.630Z",
+      "remainingBlocks": 1330,
       "nextRetargetHeight": 981792,
       "previousRetargetPercent": -7.176806430652192,
-      "avgBlockSeconds": 564.156
+      "avgBlockSeconds": 582.411
     },
     "hashrate": {
-      "currentEHs": 982.0065589144045,
+      "currentEHs": 963.1539966325074,
       "currentDifficulty": 134676186573113.9
     },
     "stale": false
   },
   "prices": {
-    "asOf": "2026-12-15T22:15:07.143Z",
+    "asOf": "2026-12-16T22:15:35.281Z",
     "source": "Kraken public ticker (XBTUSD/ETHUSD, USD pairs)",
     "sourceUrl": "https://docs.kraken.com/api/docs/rest-api/get-ticker-information",
-    "BTCUSDT": 45137.7,
-    "ETHUSDT": 1399.18,
+    "BTCUSDT": 44039.9,
+    "ETHUSDT": 1353.14,
     "stale": false
   },
   "eth": {
-    "asOf": "2026-12-15T22:15:07.048Z",
+    "asOf": "2026-12-16T22:15:35.186Z",
     "source": "Ethereum mainnet JSON-RPC eth_feeHistory (public endpoint ethereum-rpc.publicnode.com)",
     "sourceUrl": "https://ethereum.org/en/developers/docs/apis/json-rpc/",
-    "latestBlock": 26638630,
-    "baseFeeGwei": 0.111243228,
-    "nextBaseFeeGwei": 0.108038674,
-    "priorityP50Gwei": 0.01,
+    "latestBlock": 26645811,
+    "baseFeeGwei": 0.125178928,
+    "nextBaseFeeGwei": 0.119583096,
+    "priorityP50Gwei": 0.025266025,
     "blocksSampled": 20,
-    "gasUsedRatioAvg": 0.5048922719112949,
+    "gasUsedRatioAvg": 0.49290839959321026,
     "stale": false
   }
 }
