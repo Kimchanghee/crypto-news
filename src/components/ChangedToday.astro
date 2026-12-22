@@ -1,0 +1,26 @@
+---
+// "What changed today": latest snapshot vs the median of recorded readings in the previous 7 days.
+import { changedToday } from '../lib/patterns';
+import { fmtUtc } from '../lib/data';
+const c = changedToday();
+const fmt = (v: number | null, d: number) => (v == null ? '—' : v.toFixed(d).replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1'));
+---
+<div class="changed" aria-label="What changed today">
+  <div class="table-wrap">
+    <table class="readings changed__t">
+      <caption>Latest reading ({fmtUtc(c.asOf)}) vs the median of {c.n} reading{c.n === 1 ? '' : 's'} in the 7 days before it</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Now</th><th scope="col">7-day median</th><th scope="col">Change</th></tr></thead>
+      <tbody>
+        {c.rows.map((r) => (
+          <tr>
+            <th scope="row" style="font-weight:400">{r.label} <span class="note">({r.unit})</span></th>
+            <td>{fmt(r.now, r.digits)}</td>
+            <td>{c.n >= 3 ? fmt(r.med, r.digits) : '—'}</td>
+            <td><span class:list={['chg', r.dir && `chg--${r.dir.replace(/\s+/g, '-')}`]}>{c.n >= 3 && r.dir ? r.dir : 'too few readings'}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small">“Higher” or “lower” means more than 5% away from the median. The median uses only readings actually recorded in the log; days without readings are left out, not filled in. Full history: <a href="/log/">the log archive</a>.</p>
+</div>

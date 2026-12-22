@@ -1,0 +1,57 @@
+{
+  "asOf": "2026-12-21T22:17:12.321Z",
+  "source": "See per-section source fields",
+  "sourceUrl": "https://dailycryptonews.online/methodology/",
+  "btc": {
+    "asOf": "2026-12-21T22:17:12.321Z",
+    "source": "mempool.space public REST API",
+    "sourceUrl": "https://mempool.space/docs/api/rest",
+    "tipHeight": 981107,
+    "fees": {
+      "fastest": 4,
+      "halfHour": 3,
+      "hour": 3,
+      "economy": 2,
+      "minimum": 1
+    },
+    "mempool": {
+      "count": 90976,
+      "vsize": 39669151,
+      "totalFeeSat": 13358648
+    },
+    "difficulty": {
+      "progressPercent": 66.02182539682539,
+      "estimatedChangePercent": -3.899801835427219,
+      "estimatedRetargetDate": "2026-12-26T21:10:31.645Z",
+      "remainingBlocks": 685,
+      "nextRetargetHeight": 981792,
+      "previousRetargetPercent": -7.176806430652192,
+      "avgBlockSeconds": 624.817
+    },
+    "hashrate": {
+      "currentEHs": 886.0285537794756,
+      "currentDifficulty": 134676186573113.9
+    },
+    "stale": false
+  },
+  "prices": {
+    "asOf": "2026-12-21T22:17:12.000Z",
+    "source": "Kraken public ticker (XBTUSD/ETHUSD, USD pairs)",
+    "sourceUrl": "https://docs.kraken.com/api/docs/rest-api/get-ticker-information",
+    "BTCUSDT": 44966,
+    "ETHUSDT": 1481.87,
+    "stale": false
+  },
+  "eth": {
+    "asOf": "2026-12-21T22:17:11.901Z",
+    "source": "Ethereum mainnet JSON-RPC eth_feeHistory (public endpoint ethereum-rpc.publicnode.com)",
+    "sourceUrl": "https://ethereum.org/en/developers/docs/apis/json-rpc/",
+    "latestBlock": 26681693,
+    "baseFeeGwei": 0.093306381,
+    "nextBaseFeeGwei": 0.092700798,
+    "priorityP50Gwei": 0.019695789,
+    "blocksSampled": 20,
+    "gasUsedRatioAvg": 0.5065343715803932,
+    "stale": false
+  }
+}

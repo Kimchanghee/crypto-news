@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "asOf": "2026-12-07T22:18:03.811Z",
+  "source": "mempool.space, Binance, Ethereum JSON-RPC",
+  "sourceUrl": "https://dailycryptonews.online/methodology/",
+  "readings": [
+    {
+      "t": "2026-12-07T22:15:06.568Z",
+      "height": 979202,
+      "fees": {
+        "fastest": 4,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 33845987,
+      "mempoolCount": 92237,
+      "diffChange": -6.406678010001443,
+      "hashrateEHs": 984.8,
+      "btcUsd": 47660,
+      "ethUsd": 1451.49,
+      "ethBaseGwei": 0.173
+    },
+    {
+      "t": "2026-12-07T22:18:03.811Z",
+      "height": 979202,
+      "fees": {
+        "fastest": 4,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 33962225,
+      "mempoolCount": 92708,
+      "diffChange": -6.424582515079824,
+      "hashrateEHs": 984.8,
+      "btcUsd": 47680.1,
+      "ethUsd": 1451.42,
+      "ethBaseGwei": 0.157
+    }
+  ]
+}

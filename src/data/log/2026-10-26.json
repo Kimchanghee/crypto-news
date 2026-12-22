@@ -1,0 +1,422 @@
+{
+  "date": "2026-10-26",
+  "asOf": "2026-10-26T23:36:17.862Z",
+  "source": "mempool.space, Binance, Ethereum JSON-RPC",
+  "sourceUrl": "https://dailycryptonews.online/methodology/",
+  "readings": [
+    {
+      "t": "2026-10-26T00:46:40.063Z",
+      "height": 973154,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22107459,
+      "mempoolCount": 42556,
+      "diffChange": 5.4122070209059014,
+      "hashrateEHs": 1085.1,
+      "btcUsd": 80132.01,
+      "ethUsd": 2327.63,
+      "ethBaseGwei": 0.043
+    },
+    {
+      "t": "2026-10-26T01:47:49.627Z",
+      "height": 973160,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22303799,
+      "mempoolCount": 44360,
+      "diffChange": 5.379518992312882,
+      "hashrateEHs": 1081.3,
+      "btcUsd": 79640.33,
+      "ethUsd": 2308.47,
+      "ethBaseGwei": 0.158
+    },
+    {
+      "t": "2026-10-26T02:53:02.814Z",
+      "height": 973169,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22836352,
+      "mempoolCount": 48758,
+      "diffChange": 5.533639752451958,
+      "hashrateEHs": 1080.7,
+      "btcUsd": 79497.81,
+      "ethUsd": 2298.96,
+      "ethBaseGwei": 0.045
+    },
+    {
+      "t": "2026-10-26T03:57:39.994Z",
+      "height": 973182,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 21902779,
+      "mempoolCount": 42563,
+      "diffChange": 5.978809041219568,
+      "hashrateEHs": 1081.9,
+      "btcUsd": 79524,
+      "ethUsd": 2299.75,
+      "ethBaseGwei": 0.08
+    },
+    {
+      "t": "2026-10-26T04:58:37.051Z",
+      "height": 973188,
+      "fees": {
+        "fastest": 2,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 23479546,
+      "mempoolCount": 50833,
+      "diffChange": 5.945855475124473,
+      "hashrateEHs": 1082.3,
+      "btcUsd": 80098.82,
+      "ethUsd": 2321.06,
+      "ethBaseGwei": 0.066
+    },
+    {
+      "t": "2026-10-26T05:59:29.543Z",
+      "height": 973195,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22594472,
+      "mempoolCount": 44670,
+      "diffChange": 5.9853639259340286,
+      "hashrateEHs": 1083.7,
+      "btcUsd": 80260.89,
+      "ethUsd": 2327.13,
+      "ethBaseGwei": 0.062
+    },
+    {
+      "t": "2026-10-26T07:05:21.000Z",
+      "height": 973204,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22642439,
+      "mempoolCount": 44891,
+      "diffChange": 6.128638620019666,
+      "hashrateEHs": 1085.8,
+      "btcUsd": 80178.01,
+      "ethUsd": 2322.07,
+      "ethBaseGwei": 0.056
+    },
+    {
+      "t": "2026-10-26T08:06:17.688Z",
+      "height": 973212,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22353980,
+      "mempoolCount": 44498,
+      "diffChange": 6.237031497168299,
+      "hashrateEHs": 1087.5,
+      "btcUsd": 79842.26,
+      "ethUsd": 2308.47,
+      "ethBaseGwei": 0.054
+    },
+    {
+      "t": "2026-10-26T09:07:14.894Z",
+      "height": 973219,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 21453750,
+      "mempoolCount": 38014,
+      "diffChange": 6.274144538944282,
+      "hashrateEHs": 1083.1,
+      "btcUsd": 80266,
+      "ethUsd": 2326.21,
+      "ethBaseGwei": 0.046
+    },
+    {
+      "t": "2026-10-26T10:12:12.456Z",
+      "height": 973223,
+      "fees": {
+        "fastest": 2,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 23619298,
+      "mempoolCount": 50428,
+      "diffChange": 6.070650629794483,
+      "hashrateEHs": 1082,
+      "btcUsd": 80466.51,
+      "ethUsd": 2332.97,
+      "ethBaseGwei": 0.055
+    },
+    {
+      "t": "2026-10-26T11:13:10.143Z",
+      "height": 973228,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 23117033,
+      "mempoolCount": 48850,
+      "diffChange": 5.968190915049654,
+      "hashrateEHs": 1083.3,
+      "btcUsd": 80278.26,
+      "ethUsd": 2324.96,
+      "ethBaseGwei": 0.055
+    },
+    {
+      "t": "2026-10-26T12:14:06.775Z",
+      "height": 973232,
+      "fees": {
+        "fastest": 2,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 23119666,
+      "mempoolCount": 48301,
+      "diffChange": 5.797042644578276,
+      "hashrateEHs": 1078.4,
+      "btcUsd": 80396.17,
+      "ethUsd": 2332.29,
+      "ethBaseGwei": 0.063
+    },
+    {
+      "t": "2026-10-26T13:15:00.707Z",
+      "height": 973240,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22523632,
+      "mempoolCount": 42322,
+      "diffChange": 5.905006418485237,
+      "hashrateEHs": 1076.1,
+      "btcUsd": 80172.01,
+      "ethUsd": 2318.3,
+      "ethBaseGwei": 0.124
+    },
+    {
+      "t": "2026-10-26T14:15:55.921Z",
+      "height": 973246,
+      "fees": {
+        "fastest": 2,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 23158990,
+      "mempoolCount": 44119,
+      "diffChange": 5.873751586381948,
+      "hashrateEHs": 1080.2,
+      "btcUsd": 80033.26,
+      "ethUsd": 2317.42,
+      "ethBaseGwei": 0.231
+    },
+    {
+      "t": "2026-10-26T15:16:52.856Z",
+      "height": 973251,
+      "fees": {
+        "fastest": 3,
+        "halfHour": 3,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 24583520,
+      "mempoolCount": 51893,
+      "diffChange": 5.773952820695971,
+      "hashrateEHs": 1078.1,
+      "btcUsd": 80460.01,
+      "ethUsd": 2327.76,
+      "ethBaseGwei": 0.31
+    },
+    {
+      "t": "2026-10-26T16:20:50.171Z",
+      "height": 973254,
+      "fees": {
+        "fastest": 3,
+        "halfHour": 3,
+        "hour": 2,
+        "economy": 2,
+        "minimum": 1
+      },
+      "mempoolVsize": 25547710,
+      "mempoolCount": 54139,
+      "diffChange": 5.516418413971302,
+      "hashrateEHs": 1074.1,
+      "btcUsd": 80226,
+      "ethUsd": 2321.13,
+      "ethBaseGwei": 0.474
+    },
+    {
+      "t": "2026-10-26T17:21:52.007Z",
+      "height": 973262,
+      "fees": {
+        "fastest": 3,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 24013801,
+      "mempoolCount": 50775,
+      "diffChange": 5.623012332899768,
+      "hashrateEHs": 1074.1,
+      "btcUsd": 80464.85,
+      "ethUsd": 2333.21,
+      "ethBaseGwei": 0.208
+    },
+    {
+      "t": "2026-10-26T18:25:14.550Z",
+      "height": 973268,
+      "fees": {
+        "fastest": 2,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 23298976,
+      "mempoolCount": 47855,
+      "diffChange": 5.575904012042576,
+      "hashrateEHs": 1070.5,
+      "btcUsd": 80271.15,
+      "ethUsd": 2325.84,
+      "ethBaseGwei": 0.109
+    },
+    {
+      "t": "2026-10-26T19:30:54.388Z",
+      "height": 973280,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22604929,
+      "mempoolCount": 46286,
+      "diffChange": 5.917734301076849,
+      "hashrateEHs": 1074.5,
+      "btcUsd": 79949.48,
+      "ethUsd": 2314.39,
+      "ethBaseGwei": 0.09
+    },
+    {
+      "t": "2026-10-26T20:31:51.427Z",
+      "height": 973285,
+      "fees": {
+        "fastest": 2,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 23085532,
+      "mempoolCount": 48343,
+      "diffChange": 5.819868677587792,
+      "hashrateEHs": 1071,
+      "btcUsd": 79890.5,
+      "ethUsd": 2312.35,
+      "ethBaseGwei": 0.045
+    },
+    {
+      "t": "2026-10-26T21:32:50.439Z",
+      "height": 973296,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22438765,
+      "mempoolCount": 45420,
+      "diffChange": 6.1242982237850185,
+      "hashrateEHs": 1072.7,
+      "btcUsd": 80057.58,
+      "ethUsd": 2310.73,
+      "ethBaseGwei": 0.04
+    },
+    {
+      "t": "2026-10-26T22:35:07.624Z",
+      "height": 973302,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22562488,
+      "mempoolCount": 46709,
+      "diffChange": 6.083640049074535,
+      "hashrateEHs": 1072.6,
+      "btcUsd": 79931.26,
+      "ethUsd": 2309.32,
+      "ethBaseGwei": 0.04
+    },
+    {
+      "t": "2026-10-26T23:36:17.862Z",
+      "height": 973309,
+      "fees": {
+        "fastest": 1,
+        "halfHour": 1,
+        "hour": 1,
+        "economy": 1,
+        "minimum": 1
+      },
+      "mempoolVsize": 22550756,
+      "mempoolCount": 46607,
+      "diffChange": 6.1177056528596285,
+      "hashrateEHs": 1069.4,
+      "btcUsd": 80152.94,
+      "ethUsd": 2322.12,
+      "ethBaseGwei": 0.06
+    }
+  ]
+}
