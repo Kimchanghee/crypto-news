@@ -88,7 +88,6 @@ const current = Astro.url.pathname;
   <meta name="twitter:image" content={ogImage} />
   {modified && <meta property="article:modified_time" content={modified} />}
   {site.gscVerification && <meta name="google-site-verification" content={site.gscVerification} />}
-  <meta name="google-adsense-account" content={site.adsenseClient} />
   <script is:inline define:vars={{ regions: consentRegions, ga4: site.ga4Id }}>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -99,7 +98,6 @@ const current = Astro.url.pathname;
     window.dcnTrack = function(name, params){ if (ga4) gtag('event', name, params || {}); };
   </script>
   {site.ga4Id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
-  <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`} crossorigin="anonymous"></script>
   {allLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
 </head>
 <body>
@@ -142,8 +140,9 @@ const current = Astro.url.pathname;
         <li><a href="/terms/">Terms</a></li>
         <li><a href="/disclaimer/">Disclaimer</a></li>
         <li><a href="/rss.xml">RSS</a></li>
+        <li><a href="https://kimchanghee.github.io/comparisons/" target="_blank" rel="noopener noreferrer">SaaS &amp; AI tool comparisons</a></li>
       </ul>
-      <p class="colophon__small">Not financial, tax or legal advice. No token or trading-signal promotion; our only exchange link is a labelled BYDFi referral partner link. Data: mempool.space, public exchange tickers (Binance, Kraken), Ethereum JSON-RPC. Ads by Google AdSense.</p>
+      <p class="colophon__small">Not financial, tax or legal advice. No token or trading-signal promotion; our only exchange link is a labelled BYDFi referral partner link. Data: mempool.space, public exchange tickers (Binance, Kraken), Ethereum JSON-RPC.</p>
     </div>
   </footer>
 </body>

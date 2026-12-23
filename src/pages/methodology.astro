@@ -18,7 +18,7 @@ const ld = [{
       <tr><td>Ethereum base fee, priority tips, block fullness</td><td><a href="https://ethereum.org/en/developers/docs/apis/json-rpc/">eth_feeHistory</a> via the public endpoint ethereum-rpc.publicnode.com</td><td>{latest.eth ? fmtUtc(latest.eth.asOf) : 'unavailable'}</td></tr>
     </tbody>
   </table>
-  <p>USDT is a stablecoin that usually trades close to one US dollar but is not identical to it; dollar figures are therefore approximations. We do not use exchange prices to promote any exchange, and we carry no exchange affiliate links. The latest reading’s prices come from: {latest.prices?.source ?? 'unavailable'}; each archived reading keeps the price recorded at that time.</p>
+  <p>USDT is a stablecoin that usually trades close to one US dollar but is not identical to it; dollar figures are therefore approximations. We do not use exchange prices to promote any exchange, and our only exchange link is the labelled BYDFi referral link in the footer. The latest reading’s prices come from: {latest.prices?.source ?? 'unavailable'}; each archived reading keeps the price recorded at that time.</p>
 
   <h2 id="schedule">When readings are taken</h2>
   <p>A refresh script runs on a schedule on our own machine, fetches every source, and rebuilds the static site. Each reading is stored with its own timestamp in UTC. A day’s archive page is created only when at least one reading was actually recorded that day; the log began on 15 October 2026 and contains nothing before then.</p>

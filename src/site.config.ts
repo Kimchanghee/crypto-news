@@ -12,12 +12,10 @@ export const site = {
     'Daily Crypto News (dailycryptonews.online) is an independent reference site that records Bitcoin and Ethereum network conditions each day from public data sources and explains them in plain English. It does not give investment advice; its only exchange link is a clearly labelled BYDFi referral link in the footer.',
   lang: 'en',
   locale: 'en_US',
-  ga4Id: (env.PUBLIC_GA4_ID as string | undefined) ?? '',
+  // Public GA4 measurement ID. The default keeps analytics on when a build runs without PUBLIC_GA4_ID (lost on live 2026-12).
+  ga4Id: (env.PUBLIC_GA4_ID as string | undefined) || 'G-MYM8Z3KX52',
   gscVerification: (env.PUBLIC_GSC_VERIFICATION as string | undefined) ?? '',
   naverVerification: (env.PUBLIC_NAVER_VERIFICATION as string | undefined) ?? '',
-  adsenseClient: 'ca-pub-4490818204529253',
-  // Enable only after publisher account and required certified CMP are verified.
-  adsEnabled: (import.meta.env.PUBLIC_ADS_ENABLED ?? 'true') !== 'false',
   contactEmail: 'contact@dailycryptonews.online',
   indexNowKey: 'b7d3f2a94c1e4e58a6d0c2f19e3b7a51',
   // 2026-12-23: disclosed exchange partner link (BYDFi referral code bydfi-41Vu9). Shown only with the footer disclosure.
