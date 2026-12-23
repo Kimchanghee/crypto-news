@@ -62,4 +62,4 @@ Scams change their costumes, but the mechanics stay the same. The U.S. Federal T
 
 ## Why this belongs in a network log
 
-On-chain data shows that a transfer happened, but it cannot show whether it was voluntary. Transaction finality is what makes Bitcoin and Ethereum useful; it is also why mistakes and fraud are so hard to undo. This site does not promote exchanges or tokens and will never contact readers asking for funds or keys. Our only address is listed on the [contact page](/contact/).
+On-chain data shows that a transfer happened, but it cannot show whether it was voluntary. Transaction finality is what makes Bitcoin and Ethereum useful; it is also why mistakes and fraud are so hard to undo. This site does not promote tokens and will never contact readers asking for funds or keys. Its only exchange link is the labelled BYDFi referral link in the footer. Our only address is listed on the [contact page](/contact/).
