@@ -96,6 +96,13 @@ const current = Astro.url.pathname;
     gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
     if (ga4) { gtag('js', new Date()); gtag('config', ga4); }
     window.dcnTrack = function(name, params){ if (ga4) gtag('event', name, params || {}); };
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest && e.target.closest('a[data-affiliate-link]');
+      if (!a) return;
+      var host = '';
+      try { host = new URL(a.href).host; } catch (err) {}
+      window.dcnTrack('affiliate_click', { merchant: 'bydfi', destination_host: host, placement: 'footer', page_path: location.pathname });
+    }, true);
   </script>
   {site.ga4Id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
   {allLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
